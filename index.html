@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Top 5 Ivós" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Top 5 Ivós</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- ===== HOME SCREEN ===== -->
+    <section id="screen-home" class="screen active">
+      <div class="home-inner">
+        <header class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon-crown" fill="currentColor">
+              <path d="M3 18h18v2H3v-2Zm0-11 4.8 4.2L12 5l4.2 6.2L21 7l-1.8 9H4.8L3 7Z"/>
+            </svg>
+            <span class="brand-num">5</span>
+          </div>
+          <h1 class="brand-title">TOP 5</h1>
+          <p class="brand-sub">Ivós társasjáték · Házigazdás mód</p>
+        </header>
+
+        <div class="setup-card">
+          <div class="field-group">
+            <span class="field-label">Csapatnevek</span>
+            <div class="teams-edit-row">
+              <label class="team-input-wrap team-a-wrap">
+                <span class="team-dot dot-a"></span>
+                <input id="input-team-a" type="text" maxlength="16" placeholder="A csapat" autocomplete="off" spellcheck="false" />
+              </label>
+              <span class="vs-mini">vs</span>
+              <label class="team-input-wrap team-b-wrap">
+                <span class="team-dot dot-b"></span>
+                <input id="input-team-b" type="text" maxlength="16" placeholder="B csapat" autocomplete="off" spellcheck="false" />
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Körök száma</span>
+            <div class="segmented" id="rounds-picker" role="group" aria-label="Körök száma">
+              <button type="button" class="seg-btn" data-rounds="5">5 kör</button>
+              <button type="button" class="seg-btn active" data-rounds="10">10 kör</button>
+              <button type="button" class="seg-btn" data-rounds="15">15 kör</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">18+ szűrő</span>
+              <span id="nsfw-hint" class="field-hint-pill">Csak általános</span>
+            </div>
+            <div class="segmented" id="nsfw-picker" role="group" aria-label="18+ szűrő">
+              <button type="button" class="seg-btn active" data-nsfw="off">Nincs</button>
+              <button type="button" class="seg-btn" data-nsfw="mixed">Vegyes</button>
+              <button type="button" class="seg-btn seg-nsfw" data-nsfw="only">Csak 18+</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-open-bank-inline" class="bank-strip">
+            <span class="bank-strip-left">
+              <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <path d="M7 9h10M7 13h7"/>
+              </svg>
+              <span id="home-bank-summary">105 kérdés · 105 új</span>
+            </span>
+            <span class="bank-strip-cta">Szűrés</span>
+          </button>
+        </div>
+
+        <div class="home-actions">
+          <button type="button" id="btn-resume-game" class="btn-resume hidden">
+            <span id="resume-label">Folytatás</span>
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-start-game" class="btn-primary">
+            Új játék indítása
+          </button>
+        </div>
+
+        <footer class="home-footer">
+          <button type="button" id="btn-open-rules" class="btn-ghost">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            Szabályok
+          </button>
+          <button type="button" id="btn-open-bank" class="btn-ghost">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h16M4 18h10"/>
+            </svg>
+            Kérdéstár
+          </button>
+          <button type="button" id="btn-ios-install" class="btn-ghost hidden" aria-label="Telepítés iPhone-ra">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0-12 4 4m-4-4-4 4"/>
+              <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+            </svg>
+            iPhone
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===== GAME SCREEN (HOST CARD) ===== -->
+    <section id="screen-game" class="screen">
+      <header class="game-topbar">
+        <button type="button" id="btn-game-home" class="icon-btn" aria-label="Menü">
+          <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+
+        <div id="round-pill" class="round-pill">
+          <span id="round-text">1 / 10</span>
+        </div>
+
+        <div class="topbar-tools">
+          <button type="button" id="btn-toggle-hide" class="icon-btn" aria-label="Válaszok elrejtése vagy mutatása" title="Elrejtés">
+            <svg id="icon-eye-open" viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="icon-eye-closed" viewBox="0 0 24 24" class="icon-md hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+              <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.1 4.2M6.2 6.2A17 17 0 0 0 2 12s3.5 7 10 7a10.4 10.4 0 0 0 5.3-1.5"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-toggle-sound" class="icon-btn" aria-label="Hang ki/be" title="Hang">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>
+            </svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" class="icon-md hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+              <path d="M22 9l-6 6M16 9l6 6"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-undo" class="icon-btn" aria-label="Visszavonás" title="Visszavonás" disabled>
+            <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14 4 9l5-5"/>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scoreboard (clickable to track active guessing team) -->
+      <div class="scoreboard">
+        <button type="button" id="score-pill-a" class="score-pill team-a" aria-label="A csapat jelölése aktívnak">
+          <span class="score-name-wrap">
+            <span class="team-dot dot-a"></span>
+            <span id="label-team-a" class="score-name">A csapat</span>
+          </span>
+          <span id="score-a" class="score-num">0</span>
+        </button>
+
+        <button type="button" id="btn-swap-turn" class="swap-btn" aria-label="Csere a másik csapatra" title="Csere">
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+          </svg>
+        </button>
+
+        <button type="button" id="score-pill-b" class="score-pill team-b" aria-label="B csapat jelölése aktívnak">
+          <span id="score-b" class="score-num">0</span>
+          <span class="score-name-wrap">
+            <span id="label-team-b" class="score-name">B csapat</span>
+            <span class="team-dot dot-b"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Main Host Question Card -->
+      <main class="card-stage">
+        <article id="question-card" class="question-card">
+          <div class="card-meta">
+            <div class="card-meta-left">
+              <span id="card-cat" class="cat-badge">PÉNZ &amp; TECH</span>
+              <span id="card-nsfw" class="nsfw-badge hidden">18+</span>
+            </div>
+            <span id="card-note" class="note-badge"></span>
+          </div>
+
+          <h2 id="card-question" class="card-question">Kérdés betöltése...</h2>
+
+          <ol id="top5-list" class="top5-list"></ol>
+
+          <div class="card-footer">
+            <span id="card-hint" class="card-hint">Először az 1. helyre tippelnek · utána Top 5</span>
+            <span id="card-found-count" class="found-count">0 / 5</span>
+          </div>
+        </article>
+      </main>
+
+      <!-- Action Dock -->
+      <footer class="action-dock">
+        <button type="button" id="btn-skip" class="btn-skip">
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 4 10 8-10 8V4Z"/>
+            <path d="M19 5v14"/>
+          </svg>
+          <span>Kérdés átugrása</span>
+          <span class="skip-sub">nincs pont</span>
+        </button>
+
+        <div class="win-row">
+          <button type="button" id="btn-win-a" class="btn-win btn-win-a">
+            <span class="win-plus">+1 pont</span>
+            <span id="win-name-a" class="win-name">A csapat</span>
+          </button>
+          <button type="button" id="btn-win-b" class="btn-win btn-win-b">
+            <span class="win-plus">+1 pont</span>
+            <span id="win-name-b" class="win-name">B csapat</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===== RESULT SCREEN ===== -->
+    <section id="screen-result" class="screen">
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+      <div class="result-inner">
+        <div id="result-trophy" class="result-trophy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 2h12v2h3v3a5 5 0 0 1-4.3 4.95A6.01 6.01 0 0 1 13 15.92V19h4v2H7v-2h4v-3.08A6.01 6.01 0 0 1 7.3 11.95 5 5 0 0 1 3 7V4h3V2Zm0 4H5v1a3 3 0 0 0 1 2.24V6Zm12 0v3.24A3 3 0 0 0 19 7V6h-1Z"/>
+          </svg>
+        </div>
+
+        <p id="result-eyebrow" class="result-eyebrow">JÁTÉK VÉGE</p>
+        <h2 id="result-title" class="result-title">Győztes!</h2>
+
+        <div class="final-scoreboard">
+          <div id="final-a-box" class="final-box team-a">
+            <span id="final-name-a" class="final-name">A csapat</span>
+            <span id="final-score-a" class="final-score">0</span>
+          </div>
+          <span class="final-dash">–</span>
+          <div id="final-b-box" class="final-box team-b">
+            <span id="final-name-b" class="final-name">B csapat</span>
+            <span id="final-score-b" class="final-score">0</span>
+          </div>
+        </div>
+
+        <div class="recap-wrap">
+          <div class="recap-title">Körök összefoglalója</div>
+          <ul id="recap-list" class="recap-list"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-sudden-death" class="btn-primary hidden">
+            Döntő kör (+1)
+          </button>
+          <button type="button" id="btn-play-again" class="btn-primary">
+            Új játék
+          </button>
+          <button type="button" id="btn-result-home" class="btn-secondary">
+            Főmenü
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RULES SHEET ===== -->
+    <div id="modal-rules" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-heading">
+      <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3 id="rules-heading">Játékszabályok</h3>
+          <button type="button" class="icon-btn sheet-close" data-close="modal-rules" aria-label="Bezárás">
+            <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <ol class="rules-list">
+            <li><strong>A telefon a házigazdánál van.</strong> Csak ő látja a kérdést és a Top 5 listát. (Ha valaki mögötted áll, a szem ikonnal elhomályosíthatod a válaszokat.)</li>
+            <li><strong>Induló tipp (#1):</strong> Mindkét csapatból 1–1 játékos megpróbálja kitalálni az <strong>1. helyezettet</strong> a listán.</li>
+            <li><strong>Top 5 tippelés:</strong> Aki eltalálja az 1. helyet, annak a csapata kezdheti el sorolni a Top 5 többi elemét. A házigazda pipával jelölheti a találatokat.</li>
+            <li><strong>Hiba esetén csere:</strong> Ha nem sikerül, átkerül a kör a másik csapathoz (a ⇄ gombbal jelölheted is, kinél van a tipp).</li>
+            <li><strong>Átugrás gomb:</strong> Ha egy kérdés hülyeség vagy senki nem akarja, nyomjátok az <em>Átugrás</em> gombot — <strong>senki nem kap pontot, a körszám marad</strong>.</li>
+            <li><strong>18+ szűrő:</strong> A főmenüben és a kérdéstárban válthatod: <em>Nincs</em> (105 objektív rangsor), <em>Vegyes</em> (130 kérdés) vagy <em>Csak 18+</em> (25 objektív 18+ / ital / statisztika).</li>
+            <li><strong>Győzelem:</strong> 10 kör után az a csapat nyer, amelyik több kört vitt el. Döntetlennél jöhet a <em>Döntő kör</em>!</li>
+          </ol>
+          <div class="drink-tip">
+            <strong>Ivós tipp:</strong> Elvesztett kör = a vesztes csapat iszik egy kortyot (vagy minden rossz tipp = 1 korty).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== QUESTION BANK SHEET ===== -->
+    <div id="modal-bank" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bank-heading">
+      <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3 id="bank-heading">Kérdéstár</h3>
+          <button type="button" class="icon-btn sheet-close" data-close="modal-bank" aria-label="Bezárás">
+            <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div class="bank-stats">
+            <div class="stat-tile">
+              <span id="stat-total" class="stat-val">105</span>
+              <span class="stat-lbl">Aktív kérdés</span>
+            </div>
+            <div class="stat-tile">
+              <span id="stat-remaining" class="stat-val accent-gold">105</span>
+              <span class="stat-lbl">Még nem volt</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">18+ szűrő</span>
+            <div class="segmented" id="bank-nsfw-picker" role="group" aria-label="18+ szűrő a kérdéstárban">
+              <button type="button" class="seg-btn active" data-nsfw="off">Nincs</button>
+              <button type="button" class="seg-btn" data-nsfw="mixed">Vegyes</button>
+              <button type="button" class="seg-btn seg-nsfw" data-nsfw="only">Csak 18+</button>
+            </div>
+          </div>
+
+          <div class="bank-section-head">
+            <span>Aktív kategóriák</span>
+            <button type="button" id="btn-select-all-cats" class="text-link">Mind be</button>
+          </div>
+          <div id="cat-chips" class="cat-chips"></div>
+
+          <div class="bank-reset-box">
+            <p class="bank-reset-note">A már lejátszott vagy átugrott kérdéseket az app megjegyzi, hogy egy este alatt ne ismétlődjenek.</p>
+            <button type="button" id="btn-reset-used" class="btn-secondary-sm">Használt kérdések törlése</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EXIT CONFIRM SHEET ===== -->
+    <div id="modal-exit" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exit-heading">
+      <div class="sheet sheet-compact">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3 id="exit-heading">Vissza a főmenübe?</h3>
+        </div>
+        <div class="sheet-body">
+          <p class="exit-desc">A jelenlegi állás mentve marad, később bármikor folytathatjátok onnan, ahol abbahagytátok.</p>
+          <div class="exit-btns">
+            <button type="button" id="btn-exit-stay" class="btn-primary">Folytatás</button>
+            <button type="button" id="btn-exit-go" class="btn-secondary">Főmenü (mentéssel)</button>
+            <button type="button" id="btn-exit-restart" class="btn-danger-ghost">Játék újrakezdése</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== IOS INSTALL SHEET ===== -->
+    <div id="modal-ios-install" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ios-install-heading">
+      <div class="sheet sheet-compact">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3 id="ios-install-heading">Telepítés iPhone-ra</h3>
+          <button type="button" class="icon-btn sheet-close" data-close="modal-ios-install" aria-label="Bezárás">
+            <svg viewBox="0 0 24 24" class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <ol class="rules-list">
+            <li>Nyisd meg ezt az oldalt <strong>Safari</strong> böngészőben.</li>
+            <li>Koppints alul a <strong>Megosztás</strong> ikonra (négyzet felfelé nyíllal).</li>
+            <li>Válaszd a <strong>Főképernyőre adás</strong> pontot, majd jobb felül a <strong>Hozzáadás</strong> gombot.</li>
+          </ol>
+          <div class="drink-tip">
+            Ezután appként, teljes képernyőn indul a főképernyőről, és <strong>internet nélkül is működik</strong> — nem jár le, nem kell hozzá App Store!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+      <span id="toast-msg"></span>
+      <button type="button" id="toast-action" class="toast-btn hidden">Vissza</button>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="questions_18plus.js"></script>
+  <script src="app.js"></script>
+  <script src="ios-pwa.js"></script>
+</body>
+</html>
